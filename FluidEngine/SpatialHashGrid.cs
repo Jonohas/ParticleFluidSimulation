@@ -6,7 +6,7 @@ namespace FluidEngine;
 public class SpatialHashGrid
 {
     public Dictionary<Vector2i, List<ParticleRenderable>> Grid = new Dictionary<Vector2i, List<ParticleRenderable>>();
-    private float _cellSize = SimulationProperties.SmoothingKernelRadius;
+    private float _cellSize = SimulationProperties.Instance.SmoothingKernelRadius;
 
     private Vector2 _windowSize = WindowSettings.Instance.Size;
 

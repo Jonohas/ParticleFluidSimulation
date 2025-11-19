@@ -12,7 +12,7 @@ public class FluidSimulation
     public float BoundaryMinY { get; set; }
     public float BoundaryMaxY { get; set; }
 
-    public float ParticleRadius { get; set; } = SimulationProperties.ParticleRadius;
+    public float ParticleRadius { get; set; } = SimulationProperties.Instance.ParticleRadius;
 
     private ShaderProgram _shaderProgram;
 
@@ -72,7 +72,7 @@ public class FluidSimulation
 
     private void ApplyBoundaryConditions(ParticleRenderable p)
     {
-        float damping = SimulationProperties.ParticleCollisionDamping; // Use damping from SimulationProperties
+        float damping = SimulationProperties.Instance.ParticleCollisionDamping; // Use damping from SimulationProperties
 
         // Temporary variables for updated position and velocity components
         float newPosX = p.Position.X;
