@@ -1,6 +1,6 @@
 using OpenTK.Mathematics;
 
-namespace FluidEngine;
+namespace Shared;
 
 public sealed class SimulationProperties
 {
@@ -17,14 +17,6 @@ public sealed class SimulationProperties
     public float TimeStep { get; private set; } = 1 / 120f;
 
     private static readonly SimulationProperties instance = new SimulationProperties();
-
-    static SimulationProperties()
-    {
-    }
-
-    private SimulationProperties()
-    {
-    }
 
     public static SimulationProperties Instance
     {

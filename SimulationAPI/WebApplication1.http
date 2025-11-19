@@ -1,0 +1,53 @@
+@SimulationApi_HostAddress = http://localhost:5274
+
+### Get current simulation properties
+GET {{SimulationApi_HostAddress}}/Simulation
+Accept: application/json
+
+### Update SmoothingKernelRadius
+PUT {{SimulationApi_HostAddress}}/Simulation/smoothing-kernel-radius/150.5
+Content-Type: application/json
+
+### Update ParticleRadius
+PUT {{SimulationApi_HostAddress}}/Simulation/particle-radius/6.0
+Content-Type: application/json
+
+### Update ParticleMass
+PUT {{SimulationApi_HostAddress}}/Simulation/particle-mass/1200000.0
+Content-Type: application/json
+
+### Update RestDensity
+PUT {{SimulationApi_HostAddress}}/Simulation/rest-density/0.5
+Content-Type: application/json
+
+### Update Stiffness
+PUT {{SimulationApi_HostAddress}}/Simulation/stiffness/120000000.0
+Content-Type: application/json
+
+### Update ViscosityCoefficient
+PUT {{SimulationApi_HostAddress}}/Simulation/viscosity-coefficient/1
+Content-Type: application/json
+
+### Update SurfaceTensionCoefficient
+PUT {{SimulationApi_HostAddress}}/Simulation/surface-tension-coefficient/1200000
+Content-Type: application/json
+
+### Update Gravity
+PUT {{SimulationApi_HostAddress}}/Simulation/gravity
+Content-Type: application/json
+
+{
+  "value": "0.0;-70"
+}
+
+### Update SurfaceNormalThreshold
+PUT {{SimulationApi_HostAddress}}/Simulation/surface-normal-threshold/1.2
+Content-Type: application/json
+
+### Update ParticleCollisionDamping
+PUT {{SimulationApi_HostAddress}}/Simulation/particle-collision-damping/0.9
+Content-Type: application/json
+
+### Update TimeStep
+PUT {{SimulationApi_HostAddress}}/Simulation/time-step/0.01
+Content-Type: application/json

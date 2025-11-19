@@ -1,5 +1,6 @@
 using FluidEngine.Renderables;
 using OpenTK.Mathematics;
+using Shared;
 
 namespace FluidEngine;
 

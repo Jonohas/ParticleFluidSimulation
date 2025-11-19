@@ -5,6 +5,11 @@ using OpenTK.Windowing.GraphicsLibraryFramework;
 
 namespace FluidEngine;
 
+// using (SimulationProgram game = new SimulationProgram(800, 600, "Fluid simulation"))
+// {
+//     game.Run();
+// }
+
 public class SimulationProgram : GameWindow
 {
     private static FluidSimulation simulation;

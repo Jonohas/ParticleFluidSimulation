@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplication1", "WebApplication1\WebApplication1.csproj", "{766E3BBC-66AD-4561-9A6F-693A611108AB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimulationAPI", "SimulationAPI\SimulationAPI.csproj", "{766E3BBC-66AD-4561-9A6F-693A611108AB}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{57D5FC6F-1D26-47A5-8C51-CA77D1BA8E08}"
 	ProjectSection(SolutionItems) = preProject
@@ -8,6 +8,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FluidEngine", "FluidEngine\FluidEngine.csproj", "{BA90396A-0DA8-4050-A4C5-FD0329684C9A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csproj", "{B293CA07-A104-4EB3-AC7B-97AB275B8394}"
 EndProject
 
 Global
@@ -32,5 +34,9 @@ Global
 		{BA90396A-0DA8-4050-A4C5-FD0329684C9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BA90396A-0DA8-4050-A4C5-FD0329684C9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BA90396A-0DA8-4050-A4C5-FD0329684C9A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B293CA07-A104-4EB3-AC7B-97AB275B8394}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B293CA07-A104-4EB3-AC7B-97AB275B8394}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B293CA07-A104-4EB3-AC7B-97AB275B8394}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B293CA07-A104-4EB3-AC7B-97AB275B8394}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

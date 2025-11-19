@@ -9,6 +9,7 @@
 
     <ItemGroup>
         <PackageReference Include="OpenTK" Version="4.9.4" />
+        <PackageReference Include="RabbitMQ.Client" Version="7.2.0" />
     </ItemGroup>
 
     <!-- Add this ItemGroup to copy shader files -->
@@ -28,6 +29,10 @@
         <None Update="Shaders\Circles\shader.vert">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Shared\Shared.csproj" />
     </ItemGroup>
 
 </Project>
