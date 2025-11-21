@@ -6,7 +6,7 @@ namespace FluidEngine;
 
 public class FluidSimulation
 {
-    public List<ParticleRenderable> Particles { get; private set; } = new List<ParticleRenderable>();
+    public List<Particle> Particles { get; private set; } = new List<Particle>();
     private SpatialHashGrid _grid;
     public float BoundaryMinX { get; set; }
     public float BoundaryMaxX { get; set; }
@@ -17,6 +17,10 @@ public class FluidSimulation
 
     private ShaderProgram _shaderProgram;
 
+    private int _numberParticles;
+
+    private InstancedParticleRenderable _particleRenderable;
+
     public FluidSimulation(int numParticles, float minX, float maxX, float minY, float maxY)
     {
 
@@ -25,6 +29,8 @@ public class FluidSimulation
         BoundaryMaxX = maxX;
         BoundaryMinY = minY;
         BoundaryMaxY = maxY;
+        _numberParticles = numParticles;
+
         InitializeParticles(numParticles, minX, maxX, minY, maxY);
 
         _grid = new SpatialHashGrid();
@@ -32,13 +38,16 @@ public class FluidSimulation
 
     private void InitializeParticles(int numParticles, float minX, float maxX, float minY, float maxY)
     {
-        Particles = new List<ParticleRenderable>(numParticles);
+        Particles = new List<Particle>(numParticles);
 
         Random rand = new Random();
         for (int i = 0; i < numParticles; i++)
         {
-            Particles.Add(new ParticleRenderable(_shaderProgram, new Vector2(rand.NextSingle() * (maxX - minX) + minX, rand.NextSingle() * (maxY - minY) + minY), new Vector2(0f, 0f), ParticleRadius));
+            Particles.Add(new Particle(new Vector2(rand.NextSingle() * (maxX - minX) + minX, rand.NextSingle() * (maxY - minY) + minY), new Vector2(0f, 0f), ParticleRadius));
         }
+
+
+        _particleRenderable = new InstancedParticleRenderable(_shaderProgram, GetParticleOffsets(), _numberParticles);
     }
 
     public void SetBoundary(float minX, float maxX, float minY, float maxY)
@@ -49,12 +58,23 @@ public class FluidSimulation
         BoundaryMaxY = maxY;
     }
 
+    private Vector2[] GetParticleOffsets()
+    {
+        // Return an array of all particle positions.
+        // This will be uploaded to the instance buffer for drawing.
+        Vector2[] offsets = new Vector2[Particles.Count];
+        for (int i = 0; i < Particles.Count; i++)
+        {
+            offsets[i] = new Vector2(Particles[i].Position.X / WindowSettings.Instance.Width, Particles[i].Position.Y / WindowSettings.Instance.Height);
+        }
+
+        return offsets;
+    }
+
     public void Draw()
     {
-        foreach (var particle in Particles)
-        {
-            particle.Draw();
-        }
+        _particleRenderable.UpdateInstanceOffsets(GetParticleOffsets());
+        _particleRenderable.Draw();
     }
 
     public void Update()
@@ -71,7 +91,7 @@ public class FluidSimulation
         });
     }
 
-    private void ApplyBoundaryConditions(ParticleRenderable p)
+    private void ApplyBoundaryConditions(Particle p)
     {
         float damping = SimulationProperties.Instance.ParticleCollisionDamping; // Use damping from SimulationProperties
 

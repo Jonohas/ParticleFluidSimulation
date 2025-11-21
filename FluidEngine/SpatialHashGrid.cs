@@ -6,7 +6,7 @@ namespace FluidEngine;
 
 public class SpatialHashGrid
 {
-    public Dictionary<Vector2i, List<ParticleRenderable>> Grid = new Dictionary<Vector2i, List<ParticleRenderable>>();
+    public Dictionary<Vector2i, List<Particle>> Grid = new Dictionary<Vector2i, List<Particle>>();
     private float _cellSize = SimulationProperties.Instance.SmoothingKernelRadius;
 
     private Vector2 _windowSize = WindowSettings.Instance.Size;
@@ -23,7 +23,7 @@ public class SpatialHashGrid
         return new Vector2i((int)horizontalCellCount, (int)verticalCellCount);
     }
 
-    public void ClearAndRebuild(List<ParticleRenderable> particles)
+    public void ClearAndRebuild(List<Particle> particles)
     {
         Grid.Clear();
 
@@ -33,16 +33,16 @@ public class SpatialHashGrid
 
             if (!Grid.ContainsKey(cellKey))
             {
-                Grid[cellKey] = new List<ParticleRenderable>();
+                Grid[cellKey] = new List<Particle>();
             }
 
             Grid[cellKey].Add(particle);
         }
     }
 
-    public List<ParticleRenderable> GetNeighbors(Vector2 position, float radius)
+    public List<Particle> GetNeighbors(Vector2 position, float radius)
     {
-        List<ParticleRenderable> neighbors = new List<ParticleRenderable>();
+        List<Particle> neighbors = new List<Particle>();
         Vector2i currentCellKey = GetCellKey(position);
         float radiusSquared = radius * radius; // Use squared distance for efficiency
 

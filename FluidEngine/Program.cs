@@ -12,40 +12,10 @@ public abstract class Program
 
     public static async Task Main(string[] args)
     {
-        Console.WriteLine("FluidEngine Client: Starting...");
-
-        _ipcCancellationTokenSource = new CancellationTokenSource();
-
-        // 1. Start the Named Pipe Client on a separate background task.
-        // This task will not block the main thread.
-        Task pipeClientTask = Task.Run(() => RunPipeClientAsync(_ipcCancellationTokenSource.Token));
-
-        // 2. Run the SimulationProgram (OpenTK GameWindow) on the main thread.
-        // This line blocks the Main method until the GameWindow is closed.
-        try
+        using (_gameWindow = new SimulationProgram(800, 600, "Fluid simulation via IPC"))
         {
-            using (_gameWindow = new SimulationProgram(800, 600, "Fluid simulation via IPC"))
-            {
-                Console.WriteLine("FluidEngine Client: GameWindow starting on main thread.");
-                _gameWindow.Run(); // This blocks the main thread
-            }
+            _gameWindow.Run(); // This blocks the main thread
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"FluidEngine Client: Error running GameWindow on main thread: {ex.Message}");
-        }
-        finally
-        {
-            Console.WriteLine("FluidEngine Client: GameWindow on main thread finished. Signalling IPC client to stop.");
-            // Signal IPC thread to stop if UI closes unexpectedly or finishes
-            _ipcCancellationTokenSource.Cancel();
-        }
-
-        Console.WriteLine("FluidEngine Client: Waiting for IPC client task to finish...");
-        await pipeClientTask; // Wait for the pipe client background task to complete
-
-        Console.WriteLine("FluidEngine Client: All processes stopped.");
-        Console.ReadKey(); // Keep console open for viewing messages
     }
 
     private static async Task RunPipeClientAsync(CancellationToken cancellationToken)

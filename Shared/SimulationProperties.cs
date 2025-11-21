@@ -5,7 +5,7 @@ namespace Shared;
 public sealed class SimulationProperties
 {
     public float SmoothingKernelRadius { get; private set; } = 20f; // 'h'
-    public float ParticleRadius { get; private set; } = 2f;
+    public float ParticleRadius { get; private set; } = 1f;
     public float ParticleMass { get; private set; } = 1000.0f; // 'm_j'
     public float RestDensity { get; private set; } = 1.0f; // 'rho_0'
     public float Stiffness { get; private set; } = 10000000.0f; // 'k' (Increased by 10x from your 5000.0f)
