@@ -1,7 +1,5 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimulationAPI", "SimulationAPI\SimulationAPI.csproj", "{766E3BBC-66AD-4561-9A6F-693A611108AB}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{57D5FC6F-1D26-47A5-8C51-CA77D1BA8E08}"
 	ProjectSection(SolutionItems) = preProject
 		compose.yaml = compose.yaml
@@ -22,10 +20,6 @@ Global
 		{78AC6EAF-4878-4EC0-8E41-003B2F2B2D7C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{78AC6EAF-4878-4EC0-8E41-003B2F2B2D7C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{78AC6EAF-4878-4EC0-8E41-003B2F2B2D7C}.Release|Any CPU.Build.0 = Release|Any CPU
-		{766E3BBC-66AD-4561-9A6F-693A611108AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{766E3BBC-66AD-4561-9A6F-693A611108AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{766E3BBC-66AD-4561-9A6F-693A611108AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{766E3BBC-66AD-4561-9A6F-693A611108AB}.Release|Any CPU.Build.0 = Release|Any CPU
 		{9D6D6D81-443A-4442-873D-18C33C39D851}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{9D6D6D81-443A-4442-873D-18C33C39D851}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9D6D6D81-443A-4442-873D-18C33C39D851}.Release|Any CPU.ActiveCfg = Release|Any CPU
