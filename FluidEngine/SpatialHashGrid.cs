@@ -74,6 +74,8 @@ public class SpatialHashGrid
         }
         return neighbors;
     }
+    
+    
 
     private void CheckWindowSize()
     {

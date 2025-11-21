@@ -140,7 +140,7 @@ public abstract class Program
                 await Task.Delay(5000, cancellationToken);
             }
 
-            await Task.Delay(1000, cancellationToken);
+            await Task.Delay(100, cancellationToken);
         }
 
         Console.WriteLine("FluidEngine Client: IPC client exiting gracefully.");

@@ -1,53 +1,40 @@
 @SimulationApi_HostAddress = http://localhost:5274
 
-### Get current simulation properties
+### Get current simulation properties (if enabled and working)
 GET {{SimulationApi_HostAddress}}/Simulation
 Accept: application/json
 
-### Update SmoothingKernelRadius
-PUT {{SimulationApi_HostAddress}}/Simulation/smoothing-kernel-radius/150.5
-Content-Type: application/json
-
-### Update ParticleRadius
-PUT {{SimulationApi_HostAddress}}/Simulation/particle-radius/6.0
-Content-Type: application/json
-
-### Update ParticleMass
-PUT {{SimulationApi_HostAddress}}/Simulation/particle-mass/1200000.0
-Content-Type: application/json
-
-### Update RestDensity
-PUT {{SimulationApi_HostAddress}}/Simulation/rest-density/0.5
-Content-Type: application/json
-
-### Update Stiffness
-PUT {{SimulationApi_HostAddress}}/Simulation/stiffness/120000000.0
-Content-Type: application/json
-
-### Update ViscosityCoefficient
-PUT {{SimulationApi_HostAddress}}/Simulation/viscosity-coefficient/1
-Content-Type: application/json
-
-### Update SurfaceTensionCoefficient
-PUT {{SimulationApi_HostAddress}}/Simulation/surface-tension-coefficient/1200000
-Content-Type: application/json
-
-### Update Gravity
-PUT {{SimulationApi_HostAddress}}/Simulation/gravity
+### Update all or specific simulation properties
+PUT {{SimulationApi_HostAddress}}/Simulation
 Content-Type: application/json
 
 {
-  "value": "0.0;-70"
+  "smoothingKernelRadius": 100,
+  "particleRadius": 5.0,
+  "particleMass": 1000000.0,
+  "restDensity": 1,
+  "stiffness": 100000000.0,
+  "viscosityCoefficient": 10000000,
+  "surfaceTensionCoefficient": 100000.0,
+  "gravity": "0.0;-50.0",
+  "surfaceNormalThreshold": 1,
+  "particleCollisionDamping": 0.7,
+  "timeStep": 0.001
 }
 
-### Update SurfaceNormalThreshold
-PUT {{SimulationApi_HostAddress}}/Simulation/surface-normal-threshold/1.2
+### Update only specific properties (partial update example)
+PUT {{SimulationApi_HostAddress}}/Simulation
 Content-Type: application/json
 
-### Update ParticleCollisionDamping
-PUT {{SimulationApi_HostAddress}}/Simulation/particle-collision-damping/0.9
+{
+  "viscosityCoefficient": 100000000,
+  "surfaceTensionCoefficient": 1000000,
+  "particleMass": 1000.0,
+  "timeStep": 0.01
+}
+
+### Send a custom pipe message
+POST {{SimulationApi_HostAddress}}/Simulation/send-pipe-message
 Content-Type: application/json
 
-### Update TimeStep
-PUT {{SimulationApi_HostAddress}}/Simulation/time-step/0.01
-Content-Type: application/json
+"My custom message to the pipe."

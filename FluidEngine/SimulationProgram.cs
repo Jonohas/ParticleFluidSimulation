@@ -17,8 +17,15 @@ public class SimulationProgram : GameWindow
     public SimulationProgram(int width, int height, string title)
         : base(GameWindowSettings.Default, new NativeWindowSettings() { ClientSize = (width, height), Title = title })
     {
-        simulation = new FluidSimulation(1000, 0, width, 0, height);
+        simulation = new FluidSimulation(1, 0, width, 0, height);
         WindowSettings.Instance.UpdateSize(width, height);
+
+        // Disable V-Sync if you're manually controlling frequency,
+        // otherwise V-Sync will override or conflict.
+        VSync = VSyncMode.Off;
+
+        // If your simulation logic is also in OnUpdateFrame, you might set this too:
+        UpdateFrequency = 60.0; // Target 60 updates per second for simulation logic
     }
 
     protected override void OnLoad()

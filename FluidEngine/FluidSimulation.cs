@@ -83,13 +83,13 @@ public class FluidSimulation
 
         // --- X-axis boundaries ---
         // Left wall
-        if (newPosX - p.Radius < BoundaryMinX)
+        if (newPosX - p.Radius < BoundaryMinX && newVelX < 0)
         {
             newPosX = BoundaryMinX + p.Radius; // Reposition to boundary
             newVelX = -newVelX * damping;      // Reverse velocity and dampen
         }
         // Right wall
-        else if (newPosX + p.Radius > BoundaryMaxX)
+        else if (newPosX + p.Radius > BoundaryMaxX && newVelX > 0)
         {
             newPosX = BoundaryMaxX - p.Radius; // Reposition to boundary
             newVelX = -newVelX * damping;      // Reverse velocity and dampen
@@ -97,13 +97,13 @@ public class FluidSimulation
 
         // --- Y-axis boundaries ---
         // Bottom wall
-        if (newPosY - p.Radius < BoundaryMinY)
+        if (newPosY - p.Radius < BoundaryMinY && newVelY < 0)
         {
             newPosY = BoundaryMinY + p.Radius; // Reposition to boundary
             newVelY = -newVelY * damping;      // Reverse velocity and dampen
         }
         // Top wall (if you want one, adjust logic for specific scenarios like fluid in a tank)
-        else if (newPosY + p.Radius > BoundaryMaxY)
+        else if (newPosY + p.Radius > BoundaryMaxY && newVelY > 0)
         {
             newPosY = BoundaryMaxY - p.Radius; // Reposition to boundary
             newVelY = -newVelY * damping;      // Reverse velocity and dampen

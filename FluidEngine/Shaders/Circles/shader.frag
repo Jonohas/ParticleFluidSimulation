@@ -11,12 +11,10 @@ void main()
     // Assuming circleCenter and circleRadius are in screen pixel coordinates for simplicity here.
     float dist = distance(gl_FragCoord.xy, circleCenter);
 
-    if (dist < circleRadius)
-    {
-        FragColor = vec4(0.01f, 0.5f, 1.0f, 1.0f); // Orange color
-    }
-    else
+    if (dist >= circleRadius)
     {
         discard;
     }
+
+    FragColor = vec4(0.01f, 0.5f, 1.0f, 1.0f); // Orange color
 }
