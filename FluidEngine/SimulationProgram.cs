@@ -17,7 +17,7 @@ public class SimulationProgram : GameWindow
     public SimulationProgram(int width, int height, string title)
         : base(GameWindowSettings.Default, new NativeWindowSettings() { ClientSize = (width, height), Title = title })
     {
-        simulation = new FluidSimulation(2, 0, width, 0, height);
+        simulation = new FluidSimulation(5000, 0, width, 0, height);
         WindowSettings.Instance.UpdateSize(width, height);
 
         // Disable V-Sync if you're manually controlling frequency,

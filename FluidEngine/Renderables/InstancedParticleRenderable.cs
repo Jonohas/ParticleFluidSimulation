@@ -33,21 +33,20 @@ public class InstancedParticleRenderable : IRenderable
 
     public void SetupOpenGLBuffers()
     {
+        _vertexArrayObject = VaoConstructors.GenerateVertexArrayObject();
         _vertexBufferObject = VboConstructors.GenerateBufferObject(_quadVertices);
         _instanceVertexBufferObject = VboConstructors.GenerateBufferObject(_instanceOffsets);
-        _vertexArrayObject = VaoConstructors.GenerateVertexArrayObject();
-
-        GL.BindVertexArray(_vertexArrayObject); // Bind VAO first
 
         // --- per-vertex data ---
         GL.BindBuffer(BufferTarget.ArrayBuffer, _vertexBufferObject);
-        GL.VertexAttribPointer(0, 2, VertexAttribPointerType.Float, false, Vector2.SizeInBytes, 0);
+        GL.VertexAttribPointer(0, 2, VertexAttribPointerType.Float, false, 2 * sizeof(float), 0);
         GL.EnableVertexAttribArray(0);
 
         // --- per-instance data ---
         GL.BindBuffer(BufferTarget.ArrayBuffer, _instanceVertexBufferObject);
-        GL.VertexAttribPointer(1, 2, VertexAttribPointerType.Float, false, Vector2.SizeInBytes, 0);
+        GL.VertexAttribPointer(1, 2, VertexAttribPointerType.Float, false, 2 * sizeof(float), 0);
         GL.EnableVertexAttribArray(1);
+
         GL.VertexAttribDivisor(1, 1);
 
         GL.BindVertexArray(0); // Unbind VAO
@@ -77,6 +76,7 @@ public class InstancedParticleRenderable : IRenderable
 
         GL.BindVertexArray(_vertexArrayObject);
 
+        ShaderProgram.SetUniform("u_screenSize", WindowSettings.Instance.Size);
         ShaderProgram.SetUniform("u_particleRadius", SimulationProperties.Instance.ParticleRadius);
 
         GL.DrawArraysInstanced(PrimitiveType.TriangleFan, 0, _quadVertices.Length / 2, _instanceCount);

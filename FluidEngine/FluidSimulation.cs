@@ -65,7 +65,7 @@ public class FluidSimulation
         Vector2[] offsets = new Vector2[Particles.Count];
         for (int i = 0; i < Particles.Count; i++)
         {
-            offsets[i] = new Vector2(Particles[i].Position.X / WindowSettings.Instance.Width, Particles[i].Position.Y / WindowSettings.Instance.Height);
+            offsets[i] = new Vector2((Particles[i].Position.X / WindowSettings.Instance.Width) * 2 - 1, (Particles[i].Position.Y / WindowSettings.Instance.Height) * 2 - 1);
         }
 
         return offsets;
