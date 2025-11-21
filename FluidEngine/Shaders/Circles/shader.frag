@@ -8,7 +8,7 @@ void main()
 {
     float dist = length(v_localPos * u_particleRadius);
     if (dist > u_particleRadius)
-    discard;
+        discard;
 
-    FragColor = vec4(1.0, 1.0, 1.0, 1.0);
+    FragColor = vec4(0.01f, 0.5f, 1.0f, 1.0f);
 }

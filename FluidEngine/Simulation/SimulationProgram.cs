@@ -1,9 +1,12 @@
+using OpenGL;
 using OpenTK.Graphics.OpenGL4;
+using OpenTK.Mathematics;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
 using OpenTK.Windowing.GraphicsLibraryFramework;
+using Shared.Properties;
 
-namespace FluidEngine;
+namespace FluidEngine.Simulation;
 
 // using (SimulationProgram game = new SimulationProgram(800, 600, "Fluid simulation"))
 // {
@@ -14,18 +17,33 @@ public class SimulationProgram : GameWindow
 {
     private static FluidSimulation simulation;
 
+    private Vector2 Scale;
+
     public SimulationProgram(int width, int height, string title)
-        : base(GameWindowSettings.Default, new NativeWindowSettings() { ClientSize = (width, height), Title = title })
+        : base(GameWindowSettings.Default, new NativeWindowSettings() { ClientSize = (width, height), Title = title, StartFocused = true})
     {
-        simulation = new FluidSimulation(5000, 0, width, 0, height);
-        WindowSettings.Instance.UpdateSize(width, height);
+        GL.Viewport(0, 0, FramebufferSize.X, FramebufferSize.Y);
+
+        GLFWProvider.SetErrorCallback( (errorCode, description) => {
+            if (description.Contains("Wayland: The platform does not provide the window position")) {
+                // Log the warning or ignore the error
+                Console.WriteLine($"Warning: {description}");
+            } else {
+                // Handle other errors or re-throw if they are critical
+                Console.Error.WriteLine($"GLFW Error: {errorCode} - {description}");
+            }
+        });
+
+
+        simulation = new FluidSimulation(1000, 0, width, 0, height);
+        WindowProperties.Instance.UpdateSize(width, height);
 
         // Disable V-Sync if you're manually controlling frequency,
         // otherwise V-Sync will override or conflict.
         VSync = VSyncMode.Off;
 
         // If your simulation logic is also in OnUpdateFrame, you might set this too:
-        UpdateFrequency = 60.0; // Target 60 updates per second for simulation logic
+        UpdateFrequency = 120.0; // Target 60 updates per second for simulation logic
     }
 
     protected override void OnLoad()
@@ -58,9 +76,9 @@ public class SimulationProgram : GameWindow
     protected override void OnFramebufferResize(FramebufferResizeEventArgs e)
     {
         base.OnFramebufferResize(e);
-        GL.Viewport(0, 0, e.Width, e.Height);
-        WindowSettings.Instance.UpdateSize(e.Width, e.Height);
-        simulation.SetBoundary(0, e.Width, 0, e.Height);
+        GL.Viewport(0, 0, FramebufferSize.X, FramebufferSize.Y);
+        WindowProperties.Instance.UpdateSize(ClientSize.X, ClientSize.Y);
+        simulation.SetBoundary(0, ClientSize.X, 0, ClientSize.Y);
     }
 
     protected override void OnUnload()

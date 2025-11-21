@@ -1,15 +1,14 @@
-using FluidEngine.Renderables;
 using OpenTK.Mathematics;
-using Shared;
+using Shared.Properties;
 
-namespace FluidEngine;
+namespace FluidEngine.Simulation;
 
 public class SpatialHashGrid
 {
     public Dictionary<Vector2i, List<Particle>> Grid = new Dictionary<Vector2i, List<Particle>>();
     private float _cellSize = SimulationProperties.Instance.SmoothingKernelRadius;
 
-    private Vector2 _windowSize = WindowSettings.Instance.Size;
+    private Vector2 _windowSize = WindowProperties.Instance.Size;
 
     private const int WindowSizeTolerance = 1;
 
@@ -79,7 +78,7 @@ public class SpatialHashGrid
 
     private void CheckWindowSize()
     {
-        var windowSize = WindowSettings.Instance.Size;
+        var windowSize = WindowProperties.Instance.Size;
         if (Math.Abs(windowSize.X - _windowSize.X) < WindowSizeTolerance && Math.Abs(windowSize.Y - _windowSize.Y) < WindowSizeTolerance) return;
         _windowSize = new Vector2(windowSize.X, windowSize.Y);
     }

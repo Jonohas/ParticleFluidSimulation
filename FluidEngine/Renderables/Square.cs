@@ -1,6 +1,8 @@
 // File: FluidSimulationEngine/Renderables/SquareRenderable.cs
 
+using OpenGL;
 using OpenTK.Graphics.OpenGL4;
+using Shared;
 
 namespace FluidEngine.Renderables; // New namespace for renderables
 

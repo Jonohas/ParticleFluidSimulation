@@ -13,12 +13,23 @@
         <PackageReference Include="RabbitMQ.Client" Version="7.2.0" />
     </ItemGroup>
 
-    <!-- Add this ItemGroup to copy shader files -->
+    <ItemGroup>
+      <ProjectReference Include="..\OpenGL\OpenGL.csproj" />
+      <ProjectReference Include="..\Shared\Shared.csproj" />
+    </ItemGroup>
+
+
     <ItemGroup>
         <None Update="Shaders\Triangles\shader.frag">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
         <None Update="Shaders\Triangles\shader.vert">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="Shaders\ParticleCompute\calculateDensity.glsl">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
     </ItemGroup>
@@ -30,10 +41,6 @@
         <None Update="Shaders\Circles\shader.vert">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
-    </ItemGroup>
-
-    <ItemGroup>
-      <ProjectReference Include="..\Shared\Shared.csproj" />
     </ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
-namespace FluidEngine;
+namespace Shared;
 
 public interface IRenderable : IDisposable
 {

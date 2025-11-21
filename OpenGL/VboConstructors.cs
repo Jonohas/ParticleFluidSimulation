@@ -1,7 +1,8 @@
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Mathematics;
+using Vector2 = OpenTK.Mathematics.Vector2;
 
-namespace FluidEngine;
+namespace OpenGL;
 
 public static class VboConstructors
 {

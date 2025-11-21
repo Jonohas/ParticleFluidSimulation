@@ -1,7 +1,7 @@
-namespace FluidEngine;
-
 using OpenTK.Mathematics;
-using Shared;
+using Shared.Properties;
+
+namespace FluidEngine.Simulation;
 
 public class Particle
 {

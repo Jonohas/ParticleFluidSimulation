@@ -1,6 +1,8 @@
+using OpenGL;
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Mathematics;
 using Shared;
+using Shared.Properties;
 
 namespace FluidEngine.Renderables;
 
@@ -10,20 +12,19 @@ public class InstancedParticleRenderable : IRenderable
     private int _vertexBufferObject;
     private int _instanceVertexBufferObject;
     private bool _disposedValue = false;
-    private ShaderProgram ShaderProgram { get; set; }
+    private ShaderProgramBase ShaderProgram { get; set; }
 
-    private Vector2[] _instanceOffsets; // HIGHLIGHT: Data for instance-specific attributes
+    private Vector2[] _instanceOffsets;
     private int _instanceCount;
 
     private readonly float[] _quadVertices = {
-        // Positions for a fullscreen quad (or a unit quad that gets scaled)
-        -1.0f, -1.0f, // Bottom-left
-        1.0f, -1.0f, // Bottom-right
-        1.0f,  1.0f, // Top-right
-        -1.0f,  1.0f  // Top-left
+        -1.0f, -1.0f,
+        1.0f, -1.0f,
+        1.0f,  1.0f,
+        -1.0f,  1.0f
     };
 
-    public InstancedParticleRenderable(ShaderProgram shaderProgram, Vector2[] offsets, int instanceCount)
+    public InstancedParticleRenderable(ShaderProgramBase shaderProgram, Vector2[] offsets, int instanceCount)
     {
         _instanceOffsets = offsets;
         _instanceCount = instanceCount;
@@ -52,7 +53,6 @@ public class InstancedParticleRenderable : IRenderable
         GL.BindVertexArray(0); // Unbind VAO
     }
 
-    // In InstancedParticleRenderable class:
     public void UpdateInstanceOffsets(Vector2[] newOffsets)
     {
         _instanceOffsets = newOffsets;
@@ -76,7 +76,7 @@ public class InstancedParticleRenderable : IRenderable
 
         GL.BindVertexArray(_vertexArrayObject);
 
-        ShaderProgram.SetUniform("u_screenSize", WindowSettings.Instance.Size);
+        ShaderProgram.SetUniform("u_screenSize", WindowProperties.Instance.Size);
         ShaderProgram.SetUniform("u_particleRadius", SimulationProperties.Instance.ParticleRadius);
 
         GL.DrawArraysInstanced(PrimitiveType.TriangleFan, 0, _quadVertices.Length / 2, _instanceCount);
@@ -91,8 +91,7 @@ public class InstancedParticleRenderable : IRenderable
         {
             GL.DeleteVertexArray(_vertexArrayObject);
             GL.DeleteBuffer(_vertexBufferObject);
-            // Don't dispose _shaderProgram here if it's shared by multiple renderables.
-            // It should be disposed once globally when no longer needed.
+
             _disposedValue = true;
         }
     }

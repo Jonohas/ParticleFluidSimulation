@@ -1,8 +1,9 @@
 using FluidEngine.Renderables;
+using OpenGL;
 using OpenTK.Mathematics;
-using Shared;
+using Shared.Properties;
 
-namespace FluidEngine;
+namespace FluidEngine.Simulation;
 
 public class FluidSimulation
 {
@@ -15,7 +16,7 @@ public class FluidSimulation
 
     public float ParticleRadius { get; set; } = SimulationProperties.Instance.ParticleRadius;
 
-    private ShaderProgram _shaderProgram;
+    private ShaderProgramBase _shaderProgram;
 
     private int _numberParticles;
 
@@ -23,8 +24,8 @@ public class FluidSimulation
 
     public FluidSimulation(int numParticles, float minX, float maxX, float minY, float maxY)
     {
-
-        _shaderProgram = ShaderStore.Instance.GetOrCreateShader("Shaders/Circles/shader.vert", "Shaders/Circles/shader.frag");
+        var newShaderProgram = ShaderStore.Instance.GetShader(ShaderStore.Instance.GetShaderHashCode(["Shaders/Circles/shader.vert", "Shaders/Circles/shader.frag"]));
+        _shaderProgram = newShaderProgram ?? new ShaderProgram("Shaders/Circles/shader.vert", "Shaders/Circles/shader.frag");
         BoundaryMinX = minX;
         BoundaryMaxX = maxX;
         BoundaryMinY = minY;
@@ -65,7 +66,7 @@ public class FluidSimulation
         Vector2[] offsets = new Vector2[Particles.Count];
         for (int i = 0; i < Particles.Count; i++)
         {
-            offsets[i] = new Vector2((Particles[i].Position.X / WindowSettings.Instance.Width) * 2 - 1, (Particles[i].Position.Y / WindowSettings.Instance.Height) * 2 - 1);
+            offsets[i] = new Vector2((Particles[i].Position.X / WindowProperties.Instance.Width) * 2 - 1, (Particles[i].Position.Y / WindowProperties.Instance.Height) * 2 - 1);
         }
 
         return offsets;

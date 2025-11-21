@@ -2,18 +2,16 @@ using OpenTK.Mathematics;
 
 // For Vector2
 
-namespace FluidEngine;
+namespace Shared.Properties;
 
 /// <summary>
 /// Singleton class to store and provide the current window/viewport size.
 /// </summary>
-public sealed class WindowSettings
+public sealed class WindowProperties : Singleton<WindowProperties>
 {
-    // The static instance of the class
-    private static readonly WindowSettings _instance = new WindowSettings();
 
     // Private constructor to prevent direct instantiation
-    private WindowSettings()
+    private WindowProperties()
     {
         // Initialize with default values, which should be updated later
         // It's good practice to set a reasonable initial size.
@@ -21,17 +19,9 @@ public sealed class WindowSettings
     }
 
     /// <summary>
-    /// Gets the singleton instance of the WindowSettings.
-    /// </summary>
-    public static WindowSettings Instance
-    {
-        get { return _instance; }
-    }
-
-    /// <summary>
     /// Gets or sets the current window/viewport size in pixels.
     /// </summary>
-    public Vector2 Size { get; set; }
+    public Vector2 Size { get; private set; }
 
     /// <summary>
     /// Gets the width of the window/viewport.
@@ -48,7 +38,7 @@ public sealed class WindowSettings
     /// </summary>
     /// <param name="width">The new width.</param>
     /// <param name="height">The new height.</param>
-    public void UpdateSize(int width, int height)
+    public void UpdateSize(float width, float height)
     {
         Size = new Vector2(width, height);
     }

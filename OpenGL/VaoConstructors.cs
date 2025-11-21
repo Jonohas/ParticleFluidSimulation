@@ -1,6 +1,6 @@
 using OpenTK.Graphics.OpenGL4;
 
-namespace FluidEngine;
+namespace OpenGL;
 
 public static class VaoConstructors
 {

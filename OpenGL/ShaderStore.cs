@@ -1,4 +1,4 @@
-namespace FluidEngine;
+namespace OpenGL;
 
 
 public sealed class ShaderStore : IDisposable
@@ -10,16 +10,16 @@ public sealed class ShaderStore : IDisposable
     // 2. Public static property to access the instance
     public static ShaderStore Instance => _lazyInstance.Value;
 
-    private readonly List<ShaderProgram> _shaderPrograms = new List<ShaderProgram>();
+    private readonly List<ShaderProgramBase> _ShaderProgramBases = new List<ShaderProgramBase>();
     private bool _disposed = false;
 
     public ShaderStore()
     {
     }
 
-    public void AddShaderObject(ShaderProgram shaderProgram)
+    public void AddShaderObject(ShaderProgramBase ShaderProgramBase)
     {
-        _shaderPrograms.Add(shaderProgram);
+        _ShaderProgramBases.Add(ShaderProgramBase);
     }
 
     public void Dispose()
@@ -28,20 +28,21 @@ public sealed class ShaderStore : IDisposable
         GC.SuppressFinalize(this);
     }
 
-    public ShaderProgram GetOrCreateShader(string vertexPath, string fragmentPath)
+    public ShaderProgramBase? GetShader(int shaderHash)
     {
         // Simple check: In a real app, you might hash the paths or store by name
-        var existingShader = _shaderPrograms.FirstOrDefault(s =>
-            s.VertexPath == vertexPath && s.FragmentPath == fragmentPath && s.Handle != 0);
+        return _ShaderProgramBases.FirstOrDefault(s =>
+            s.ShaderSourceHash == shaderHash && s.Handle != 0);
+    }
 
-        if (existingShader != null)
-        {
-            return existingShader;
-        }
+    public int GetShaderHashCode(string shaderPath)
+    {
+        return shaderPath.GetHashCode();
+    }
 
-        ShaderProgram newShader = new ShaderProgram(vertexPath, fragmentPath);
-        _shaderPrograms.Add(newShader);
-        return newShader;
+    public int GetShaderHashCode(string[] shaderPaths)
+    {
+        return GetShaderHashCode(string.Join("@@", shaderPaths));
     }
 
     protected void Dispose(bool disposing)
@@ -53,12 +54,12 @@ public sealed class ShaderStore : IDisposable
 
         if (disposing)
         {
-            foreach (var item in _shaderPrograms)
+            foreach (var item in _ShaderProgramBases)
             {
                 item.Dispose(); // Call Dispose on each item
             }
 
-            _shaderPrograms.Clear(); // Clear the list after disposing
+            _ShaderProgramBases.Clear(); // Clear the list after disposing
         }
 
         _disposed = true;

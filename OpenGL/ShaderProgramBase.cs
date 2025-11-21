@@ -1,70 +1,20 @@
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Mathematics;
 
-// Required for Vector2, Vector3, Vector4, Matrix4
+namespace OpenGL;
 
-namespace FluidEngine;
-
-public class ShaderProgram : IDisposable
+public abstract class ShaderProgramBase : IDisposable
 {
-    public int Handle { get; private set; }
-    private readonly Dictionary<string, int> _uniformLocations;
-    private bool disposedValue = false;
-    public string VertexPath;
-    public string FragmentPath;
+    public int Handle { get; set; }
+    private bool _disposedValue = false;
+    protected readonly Dictionary<string, int> UniformLocations;
+    public int ShaderSourceHash { get; private set; }
 
-    public ShaderProgram(string vertexPath, string fragmentPath)
+    public ShaderProgramBase(int shaderSourceHash)
     {
-        VertexPath = vertexPath;
-        FragmentPath = fragmentPath;
-        string vertexShaderSource = File.ReadAllText(vertexPath);
-        string fragmentShaderSource = File.ReadAllText(fragmentPath);
-
-        int vertexShader = GL.CreateShader(ShaderType.VertexShader);
-        GL.ShaderSource(vertexShader, vertexShaderSource);
-        GL.CompileShader(vertexShader);
-        CheckCompileErrors(vertexShader, ShaderType.VertexShader);
-
-        int fragmentShader = GL.CreateShader(ShaderType.FragmentShader);
-        GL.ShaderSource(fragmentShader, fragmentShaderSource);
-        GL.CompileShader(fragmentShader);
-        CheckCompileErrors(fragmentShader, ShaderType.FragmentShader);
-
+        UniformLocations = new Dictionary<string, int>();
         Handle = GL.CreateProgram();
-        GL.AttachShader(Handle, vertexShader);
-        GL.AttachShader(Handle, fragmentShader);
-        GL.LinkProgram(Handle);
-        CheckLinkErrors(Handle);
-
-        GL.DetachShader(Handle, vertexShader);
-        GL.DetachShader(Handle, fragmentShader);
-        GL.DeleteShader(vertexShader);
-        GL.DeleteShader(fragmentShader);
-
-        // Cache uniform locations
-        // It's a good practice to activate the program before querying uniform locations
-        // to ensure the driver has fully linked and optimized.
-        GL.UseProgram(Handle);
-        GL.GetProgram(Handle, GetProgramParameterName.ActiveUniforms, out int numberOfUniforms);
-        _uniformLocations = new Dictionary<string, int>();
-        for (int i = 0; i < numberOfUniforms; i++)
-        {
-            string name = GL.GetActiveUniform(Handle, i, out int size, out ActiveUniformType type);
-            // GetActiveUniform might return an array uniform like "myArray[0]".
-            // We strip the "[0]" to get the base name "myArray".
-            int bracketIndex = name.IndexOf('[');
-            if (bracketIndex != -1)
-            {
-                name = name.Substring(0, bracketIndex);
-            }
-
-            int location = GL.GetUniformLocation(Handle, name);
-            if (location != -1) // -1 means uniform not found or optimized out
-            {
-                _uniformLocations.TryAdd(name, location); // Use TryAdd to avoid adding duplicates if name already exists (e.g., for array uniforms)
-            }
-        }
-        GL.UseProgram(0); // Unbind program
+        ShaderSourceHash = shaderSourceHash;
     }
 
     public void Use()
@@ -74,10 +24,11 @@ public class ShaderProgram : IDisposable
 
     public int GetUniformLocation(string name)
     {
-        if (_uniformLocations.TryGetValue(name, out int location))
+        if (UniformLocations.TryGetValue(name, out int location))
         {
             return location;
         }
+
         // It's generally better to return -1 and let the caller decide,
         // or print a warning, rather than throwing an exception for optimized-out uniforms.
         // For debugging, throwing might be useful.
@@ -202,7 +153,7 @@ public class ShaderProgram : IDisposable
 
     // You might want to add overloads for arrays of these types if needed (e.g., UniformMatrix4fv)
 
-    private void CheckCompileErrors(int shader, ShaderType type)
+    protected void CheckCompileErrors(int shader, ShaderType type)
     {
         GL.GetShader(shader, ShaderParameter.CompileStatus, out int success);
         if (success == 0)
@@ -212,7 +163,7 @@ public class ShaderProgram : IDisposable
         }
     }
 
-    private void CheckLinkErrors(int program)
+    protected void CheckLinkErrors(int program)
     {
         GL.GetProgram(program, GetProgramParameterName.LinkStatus, out int success);
         if (success == 0)
@@ -224,10 +175,10 @@ public class ShaderProgram : IDisposable
 
     protected virtual void Dispose(bool disposing)
     {
-        if (!disposedValue)
+        if (!_disposedValue)
         {
             GL.DeleteProgram(Handle);
-            disposedValue = true;
+            _disposedValue = true;
         }
     }
 
@@ -237,11 +188,11 @@ public class ShaderProgram : IDisposable
         GC.SuppressFinalize(this);
     }
 
-    ~ShaderProgram()
+    ~ShaderProgramBase()
     {
-        if (disposedValue == false)
+        if (_disposedValue == false)
         {
-            Console.WriteLine("GPU Resource leak! ShaderProgram not disposed properly.");
+            Console.WriteLine("GPU Resource leak! ShaderProgramBase not disposed properly.",  nameof(ShaderProgramBase));
         }
     }
 }
