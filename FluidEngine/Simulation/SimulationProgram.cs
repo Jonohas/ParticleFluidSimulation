@@ -8,10 +8,6 @@ using Shared.Properties;
 
 namespace FluidEngine.Simulation;
 
-// using (SimulationProgram game = new SimulationProgram(800, 600, "Fluid simulation"))
-// {
-//     game.Run();
-// }
 
 public class SimulationProgram : GameWindow
 {
@@ -19,8 +15,15 @@ public class SimulationProgram : GameWindow
 
     private Vector2 Scale;
 
-    public SimulationProgram(int width, int height, string title)
-        : base(GameWindowSettings.Default, new NativeWindowSettings() { ClientSize = (width, height), Title = title, StartFocused = true})
+    private double _timeAccumulator = 0.0;
+    // It's crucial to use a fixed time step for physics calculations to ensure
+    // stability. This value represents a 120Hz physics update rate,
+    // independent of the rendering frame rate.
+    private const double FixedDeltaTime = 1.0 / 120.0;
+
+
+    public SimulationProgram()
+        : base(GameWindowSettings.Default, new NativeWindowSettings() { ClientSize = WindowProperties.Instance.Size, Title = "Particle fluid simulation", StartFocused = true})
     {
         GL.Viewport(0, 0, FramebufferSize.X, FramebufferSize.Y);
 
@@ -34,16 +37,7 @@ public class SimulationProgram : GameWindow
             }
         });
 
-
-        simulation = new FluidSimulation(1000, 0, width, 0, height);
-        WindowProperties.Instance.UpdateSize(width, height);
-
-        // Disable V-Sync if you're manually controlling frequency,
-        // otherwise V-Sync will override or conflict.
-        VSync = VSyncMode.Off;
-
-        // If your simulation logic is also in OnUpdateFrame, you might set this too:
-        UpdateFrequency = 120.0; // Target 60 updates per second for simulation logic
+        simulation = new FluidSimulation(0, WindowProperties.Instance.Width, 0, WindowProperties.Instance.Height);
     }
 
     protected override void OnLoad()
@@ -65,7 +59,21 @@ public class SimulationProgram : GameWindow
     protected override void OnUpdateFrame(FrameEventArgs args)
     {
         base.OnUpdateFrame(args);
-        simulation.Update();
+
+        // Add the real (variable) frame time to the accumulator.
+        _timeAccumulator += args.Time;
+
+        // Update the simulation with fixed steps until the accumulator is drained.
+        while (_timeAccumulator >= FixedDeltaTime)
+        {
+            // NOTE: You must change the signature of the Update method in your
+            // FluidSimulation class from:
+            // public void Update()
+            // to:
+            // public void Update(float dt)
+            simulation.Update((float)FixedDeltaTime);
+            _timeAccumulator -= FixedDeltaTime;
+        }
 
         if (KeyboardState.IsKeyDown(Keys.Escape))
         {
@@ -78,7 +86,7 @@ public class SimulationProgram : GameWindow
         base.OnFramebufferResize(e);
         GL.Viewport(0, 0, FramebufferSize.X, FramebufferSize.Y);
         WindowProperties.Instance.UpdateSize(ClientSize.X, ClientSize.Y);
-        simulation.SetBoundary(0, ClientSize.X, 0, ClientSize.Y);
+        simulation.SetBoundary(0, ClientSize.X,0, ClientSize.Y);
     }
 
     protected override void OnUnload()

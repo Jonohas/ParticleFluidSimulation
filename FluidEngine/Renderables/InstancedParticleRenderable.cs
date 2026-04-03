@@ -76,14 +76,13 @@ public class InstancedParticleRenderable : IRenderable
 
         GL.BindVertexArray(_vertexArrayObject);
 
-        ShaderProgram.SetUniform("u_screenSize", WindowProperties.Instance.Size);
         ShaderProgram.SetUniform("u_particleRadius", SimulationProperties.Instance.ParticleRadius);
+        ShaderProgram.SetUniform("u_screenSize", WindowProperties.Instance.Size);
 
         GL.DrawArraysInstanced(PrimitiveType.TriangleFan, 0, _quadVertices.Length / 2, _instanceCount);
 
         GL.BindVertexArray(0);
     }
-
 
     protected virtual void Dispose(bool disposing)
     {

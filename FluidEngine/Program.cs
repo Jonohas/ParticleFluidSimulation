@@ -13,7 +13,7 @@ public abstract class Program
 
     public static async Task Main(string[] args)
     {
-        using (_gameWindow = new SimulationProgram(800, 600, "Fluid simulation"))
+        using (_gameWindow = new SimulationProgram())
         {
             _gameWindow.Run(); // This blocks the main thread
         }

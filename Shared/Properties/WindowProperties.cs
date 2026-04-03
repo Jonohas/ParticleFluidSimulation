@@ -15,13 +15,15 @@ public sealed class WindowProperties : Singleton<WindowProperties>
     {
         // Initialize with default values, which should be updated later
         // It's good practice to set a reasonable initial size.
-        Size = new Vector2(800.0f, 600.0f);
+        UpdateSize(800, 600);
     }
 
     /// <summary>
     /// Gets or sets the current window/viewport size in pixels.
     /// </summary>
-    public Vector2 Size { get; private set; }
+    public Vector2i Size { get; private set; }
+
+    public float Aspect { get; private set; }
 
     /// <summary>
     /// Gets the width of the window/viewport.
@@ -38,9 +40,10 @@ public sealed class WindowProperties : Singleton<WindowProperties>
     /// </summary>
     /// <param name="width">The new width.</param>
     /// <param name="height">The new height.</param>
-    public void UpdateSize(float width, float height)
+    public void UpdateSize(int width, int height)
     {
-        Size = new Vector2(width, height);
+        Size = new Vector2i(width, height);
+        Aspect = width / height;
     }
 
     /// <summary>
@@ -49,6 +52,6 @@ public sealed class WindowProperties : Singleton<WindowProperties>
     /// <param name="newSize">The new size as a Vector2i.</param>
     public void UpdateSize(Vector2i newSize)
     {
-        Size = new Vector2(newSize.X, newSize.Y);
+        Size = new Vector2i(newSize.X, newSize.Y);
     }
 }

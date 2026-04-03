@@ -11,10 +11,10 @@ void main()
 {
     v_localPos = aVertex;
 
-    vec2 scaledVertex = vec2(
-        aVertex.x * u_particleRadius / u_screenSize.x * 2.0,
-        aVertex.y * u_particleRadius / u_screenSize.y * 2.0
-    );
+    vec2 ndcPerPixel = 2.0 / u_screenSize;
+    vec2 scaleNdc = ndcPerPixel * u_particleRadius;
+
+    vec2 scaledVertex = aVertex * scaleNdc;
 
     vec2 worldPos = aOffset + scaledVertex;
     gl_Position = vec4(worldPos, 0.0, 1.0);
